@@ -1,0 +1,314 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('home')}}" style="color: white;">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('about')}}" style="color: white; padding-left: 30px;">About</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('chatbot')}}" style="color: yellow; padding-left: 30px;">Prediction</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('index')}}" style="color: white; padding-left: 30px;">Logout</a>
+        </li>
+    </ul>
+{% endblock %}
+
+
+{% block content %}
+
+    <style>
+        .large-form {
+        max-width: 800px; /* Adjust the max-width as needed */
+        padding: 2rem; /* Add some padding around the form */
+        margin: auto; /* Center the form horizontally */
+        background-color: #f8f9fa; /* Optional: Add a background color */
+        border-radius: 8px; /* Optional: Add rounded corners */
+        }
+    
+        .contact-form-body {
+        padding: 1rem; /* Add padding to the form body */
+        }
+    
+        .form-control {
+        font-size: 1.1rem; /* Increase the font size of the input */
+        }
+    
+        .btn-primary {
+        font-size: 1.1rem; /* Increase the font size of the button */
+        padding: 0.75rem; /* Add some padding inside the button */
+        }
+    
+        .btn-custom-green {
+            background-color: #00ff00;
+            border-color: #00ff00;
+            color: black; /* Optional: sets text color to ensure it's readable */
+        }
+    </style>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .chat-container {
+            width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgb(172, 197, 90);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #490000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f0f0f0;
+        }
+
+        .user {
+            text-align: right;
+            background: #d1e7dd;
+            margin: 5px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .assistant {
+            text-align: left;
+            background: #f8d7da;
+            margin: 5px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .chat-input button {
+            padding: 10px 15px;
+            border: none;
+            background: #490000;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #650000;
+        }
+    </style>
+
+    <style>
+
+
+        #chat-box {
+        height: 400px;
+        overflow-y: auto;
+        overflow-x: hidden; /* Prevent horizontal scrollbar */
+        border-radius: 10px;
+        padding: 1rem;
+        background-color: white;
+        margin: 20px auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        word-wrap: break-word; /* Wrap words to next line */
+        white-space: pre-wrap; /* Respect line breaks and spaces */
+        }
+
+        /* User's Message Styling */
+        .user {
+        font-weight: bold;
+        color: white;
+        align-self: flex-end; /* Align to the right */
+        background-color: #ff6a00;
+        border-radius: 10px;
+        padding: 10px;
+        margin-left: 30%; /* Constrain width by pushing from the left */
+        max-width: 70%; /* Limit the width of the bubble */
+        word-wrap: break-word;
+        word-break: break-word;
+        white-space: normal;
+        text-align: left; /* Ensure user messages are left-aligned within the bubble */
+        }
+
+        /* Bot's Message Styling */
+        .bot {
+        color: white;
+        align-self: flex-start; /* Align the bubble to the left */
+        background-color: #2c3e50;
+        border-radius: 10px;
+        padding: 10px;
+        margin-right: 30%; /* Constrain width by pushing from the right */
+        margin-left: 5px; /* Small offset from the left edge for balance */
+        max-width: 70%; /* Limit the width of the bubble */
+        word-wrap: break-word;
+        word-break: break-word;
+        white-space: pre-wrap; /* Respect line breaks and spaces */
+        line-height: 1.5; /* Improve readability */
+        text-align: left; /* Align text to the left within the bubble */
+        }
+
+        input {
+        width: 75%;
+        padding: 15px;
+        margin-right: 10px;
+        border-radius: 30px;
+        border: 2px solid #eee;
+        outline: none;
+        transition: border-color 0.3s;
+        }
+
+        input:focus {
+        border-color: #ff6a00;
+        }
+
+        button {
+        padding: 15px 30px;
+        background-color: #ff6a00;
+        color: white;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        }
+
+        button:hover {
+        background-color: #ee0979;
+        }
+
+        .chat-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100vh;
+        }
+
+        /* For smooth scrolling */
+        #chat-box {
+        scroll-behavior: smooth;
+        }
+    </style>
+
+    <!-- Contact Start -->
+    <div class="container-fluid py-5" style="margin-top: -50px;">
+        <div class="container">
+            <div class="row g-5 justify-content-center">
+                <div class="col-lg-12">
+                    <div class="wow fadeIn" data-wow-delay="0.3s">
+                        
+                        <section class="contact-section section-padding" id="section_6">
+                            <div class="chat-container">
+                                <div class="chat-header">
+                                    <h1 style="color: white;">HealthCare Chatbot</h1>
+                                </div>
+                                
+                                <pre>
+                                    <div id="chat-box" class="chat-box" style="width: 100%; height: 100%;"></div>
+                                </pre>
+                                <!-- <pre></pre> -->
+                
+                                <div class="chat-input">
+                                    <input type="text" id="user-input" placeholder="How may I help you today?">
+                                    <button id="send-button">Send</button>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        // Display a new message in the chat box
+        function displayMessage(role, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = role;
+            messageDiv.textContent = message;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Scroll to the bottom
+        }
+
+        // Display a new message in the chat box
+        function displayMessage(role, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = role;
+
+            // Set the content as HTML for rich text formatting
+            if (role === 'assistant') {
+                messageDiv.innerHTML = message; // For dynamic HTML from server
+            } else {
+                messageDiv.textContent = message; // For plain user input
+            }
+
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Scroll to the bottom
+        }
+
+
+        // Handle message sending
+        sendButton.addEventListener('click', async () => {
+            const message = userInput.value.trim();
+            if (message) {
+                // Display user's message
+                displayMessage('user', message);
+                userInput.value = '';
+
+                // Send the message to the server and display the response
+                const response = await fetch('/send_message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message }),
+                });
+                const data = await response.json();
+                displayMessage('assistant', data.response);
+            }
+        });
+
+        // Allow pressing Enter to send the message
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendButton.click();
+            }
+        });
+    </script>
+  </section>
+{% endblock %}

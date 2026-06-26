@@ -1,0 +1,45 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('home')}}" style="color: white;">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('about')}}" style="color: yellow; padding-left: 30px;">About</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('chatbot')}}" style="color: white; padding-left: 30px;">Prediction</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{url_for('index')}}" style="color: white; padding-left: 30px;">Logout</a>
+        </li>
+    </ul>
+{% endblock %}
+               
+
+{% block content %}
+    <div class="banner_section layout_padding" style="display: flex; align-items: center; justify-content: center; height: 100vh; background-color: rgba(0, 0, 0, 0.63);">
+        <div class="container">
+            <div id="banner_slider" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row justify-content-center">
+                        <div class="banner_taital_main text-center" style="margin-top: -110px;">
+                            
+                            <h1 class="banner_taital" style="color: white;">About!</h1>
+                            <p class="banner_text" style="color: white; padding: 30px; text-align: justify;">
+                                Welcome to our Healthcare Chatbot, a cutting-edge web application designed to make health information accessible and user-friendly. Our mission is to empower individuals by providing instant, AI-driven insights into symptoms, potential diagnoses, and medicine recommendations, bridging the gap between medical queries and professional care. Whether you're seeking quick answers about a persistent cough or guidance on over-the-counter remedies, our chatbot, powered by advanced natural language processing, delivers reliable and tailored responses in real time. Key features include symptom analysis, disease prediction, and a secure, intuitive interface that allows users to register, log in, and save their chat history for future reference. We prioritize your trust and safety, employing robust encryption to protect your data and ensuring our suggestions are evidence-based, with clear reminders to consult healthcare professionals for accurate diagnoses. Designed for health-conscious individuals and those needing preliminary guidance, our platform is not a substitute for medical advice but a valuable first step toward informed health decisions. Developed by a team passionate about leveraging AI for social good, we strive to make healthcare approachable and inclusive. Try our Healthcare Chatbot today—sign up to explore your health with confidence and ease, knowing your privacy is our priority.
+                            </p>
+                            <h5 class="tasty_text">
+                                "Your Health, Our Chat: Instant Insights, Trusted Care!"
+                            </h5>
+                            
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
